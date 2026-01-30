@@ -18,6 +18,9 @@ async function clearValueFromStorage(key: string) {
   await SecureStore.deleteItemAsync(key);
 }
 
+async function isLoggedIn() {
+  return await getValueFromStorage('isLoggedIn') === 'true';
+}
 async function logout() {
   await clearValueFromStorage('accessToken');
   await clearValueFromStorage('refreshToken');
@@ -32,4 +35,5 @@ export {
   getValueFromStorage,
   clearValueFromStorage,
   logout,
+  isLoggedIn,
 }

@@ -1,16 +1,31 @@
 import {router, Stack} from "expo-router";
 import {Text, TextInput, View, StyleSheet, KeyboardAvoidingView, Platform, Pressable, Alert} from "react-native";
-import {useRef, useState} from "react";
-import {logout, saveToStorage} from "@/lib/FileStorage";
+import {useEffect, useRef, useState} from "react";
+import { isLoggedIn, logout, saveToStorage} from "@/lib/FileStorage";
 import apiRequest from "@/lib/api";
 
 export default function Index() {
 
+  // Redirect to Maintenance Request page if logged in
+  const [checked, setChecked] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('')
 
   const emailInputRef = useRef<TextInput>(null);
   const passInputRef = useRef<TextInput>(null);
+
+  useEffect(() => {
+      isLoggedIn().then(loggedIn => {
+        if (loggedIn) {
+          router.replace("/(tabs)/maintenance");
+        }
+        setChecked(true);
+      });
+    }, []);
+
+  if (!checked) {
+    return <View><Text>Loading...</Text></View>;
+  }
 
 
   const handleSubmit = async  () => {
@@ -57,7 +72,7 @@ export default function Index() {
           {
             text: 'Continue',
             onPress: () => {
-              router.replace("/maintenance");
+              router.replace("/(tabs)/maintenance");
             }
           },
         ]);
