@@ -14,8 +14,22 @@ async function getValueFromStorage(key: string) {
   }
 }
 
+async function clearValueFromStorage(key: string) {
+  await SecureStore.deleteItemAsync(key);
+}
+
+async function logout() {
+  await clearValueFromStorage('accessToken');
+  await clearValueFromStorage('refreshToken');
+  await clearValueFromStorage('firstName');
+  await clearValueFromStorage('lastName');
+  await clearValueFromStorage('workspace');
+  await clearValueFromStorage('isLoggedIn')
+}
 
 export {
   saveToStorage,
   getValueFromStorage,
+  clearValueFromStorage,
+  logout,
 }
