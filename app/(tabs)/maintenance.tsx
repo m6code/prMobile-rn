@@ -1,16 +1,11 @@
-import { Stack, router } from "expo-router";
-import {View, Text, Pressable} from "react-native";
+import { router } from "expo-router";
+import {View, Text, Pressable, StyleSheet} from "react-native";
 
-import { isLoggedIn, logout, saveToStorage} from "@/lib/FileStorage";
+import { logout} from "@/lib/FileStorage";
 
 export default function Maintenance() {
   return (
-    <>
-    <Stack.Screen
-      options={{
-        title: "Maintenance Requests",
-      }}
-    />
+    <View style={styles.container}>
     <View style={{
       display: 'flex',
       flexDirection: 'column',
@@ -40,6 +35,14 @@ export default function Maintenance() {
         }}>Logout</Text>
       </Pressable>
     </View>
-    </>
+    </View>
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

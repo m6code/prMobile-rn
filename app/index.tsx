@@ -87,14 +87,7 @@ export default function Index() {
   }
 
   return (
-
     <>
-    <Stack.Screen
-      options={{
-        title: "Home",
-      }}
-    />
-
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ flex: 1, justifyContent: 'center', padding: 20 }}
